@@ -19,13 +19,14 @@ Grab the latest package from the [**Releases**](https://github.com/aztecyt2022/R
 
 | Version | File | Size | SHA-256 |
 | --- | --- | --- | --- |
-| **V2.24** | [`R3D_K1T_V2.24.pkg`](https://github.com/aztecyt2022/R3D-K1T/releases/download/v2.24/R3D_K1T_V2.24.pkg) | 195 MiB | `d6cc8d6c2b872246ced64544fd01947dc26b9d1f3ec4fd9d6945754a9beea669` |
+| **V2.26** | [`R3D_K1T_V2.26.pkg`](https://github.com/aztecyt2022/R3D-K1T/releases/download/v2.26/R3D_K1T_V2.26.pkg) | 195 MiB | `662a7e764735e40eb9957ac0382ffeebeb623198feebfd3101d89abd75ad7877` |
+| V2.24 | [`R3D_K1T_V2.24.pkg`](https://github.com/aztecyt2022/R3D-K1T/releases/download/v2.24/R3D_K1T_V2.24.pkg) | 195 MiB | `d6cc8d6c2b872246ced64544fd01947dc26b9d1f3ec4fd9d6945754a9beea669` |
 
 Verify the download before installing:
 
 ```sh
-sha256sum R3D_K1T_V2.24.pkg
-# expect: d6cc8d6c2b872246ced64544fd01947dc26b9d1f3ec4fd9d6945754a9beea669
+sha256sum R3D_K1T_V2.26.pkg
+# expect: 662a7e764735e40eb9957ac0382ffeebeb623198feebfd3101d89abd75ad7877
 ```
 
 Install the PKG on a jailbroken PS4 the way you install any homebrew package.
@@ -43,6 +44,13 @@ Install the PKG on a jailbroken PS4 the way you install any homebrew package.
 ---
 
 ## Changelog
+
+### V2.26 — In-app text editing, your own homebrew download links
+- **FILES:** edit text files up to 16 KiB right on the console (open a text preview, press CROSS). Saves are atomic, so a failed save never damages the file. Windows (CRLF) line endings are accepted and saved as LF; binary files are refused. Large enough for GoldHEN's `plugins.ini`.
+- **HOMEBREW:** add GitHub release links (a tag or `latest`) to `Settings/homebrew_sources.txt` (created with a template, editable in FILES). Each link gets its own download button, plus **ALL PACKAGES** to browse an app's releases and **DOWNLOAD CLEANUP**; the list scrolls when long and R2 reloads it. Downloads still go only to GitHub hosts and are SHA-256 verified.
+
+### V2.25 — Download retry
+- A stream that drops mid-download now reopens just its own remaining part (up to 5 retries with backoff) instead of failing the whole download.
 
 ### V2.24 — Verify or replace an existing package
 - A package already in `/data/pkg` used to stop the download with "already exists". It is now checked against the release SHA-256: an exact match is reported as already downloaded.
@@ -66,7 +74,7 @@ Install the PKG on a jailbroken PS4 the way you install any homebrew package.
 
 ## Status
 
-Recent changes (V2.22–V2.24: download reliability, protected FILES folders, package verify/replace) have passed build and structural checks but are **not yet independently verified on a physical console**. Report issues on the [issue tracker](https://github.com/aztecyt2022/R3D-K1T/issues).
+Recent changes (V2.22–V2.26: download reliability and retry, protected FILES folders, package verify/replace, text editing, custom homebrew links) have passed build and structural checks but are **not yet independently verified on a physical console**. Report issues on the [issue tracker](https://github.com/aztecyt2022/R3D-K1T/issues).
 
 ---
 
